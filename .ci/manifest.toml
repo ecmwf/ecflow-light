@@ -1,0 +1,29 @@
+[package]
+name = "ecflow-light"
+repo = "ecmwf/ecflow-light"
+visibility = "public"
+compiler-inputs = ["cxx-compiler"]
+allow-stale-deps = true
+ci-schedule = "from-dependencies+17"
+ci-pre-commit = false
+
+[[deps]]
+repo = "ecmwf/eckit"
+package = "eckit"
+ref = "develop"
+compiler-inputs = ["cxx-compiler"]
+
+[matrix.build]
+triggers = ["upstream-change", "rebuild-request"]
+
+[matrix.build.defaults]
+job-script = "./.ci/runner/build.sh.j2"
+build-type = "RelWithDebInfo"
+runs-on = "ubuntu-latest"
+
+[[matrix.build.include]]
+cxx-compiler = "g++-13"
+c-compiler = "gcc-13"
+fortran-compiler = "gfortran-13"
+container = "eccr.ecmwf.int/public-ci-images/ubuntu24.04-gcc13-gfortran13:latest"
+platform = "ubuntu-24.04"
